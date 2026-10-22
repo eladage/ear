@@ -84,7 +84,6 @@ export function randomNote(octave = 4): string {
   return `${note}${octave}`
 }
 
-export function randomInterval(maxSemitones = 12): (typeof INTERVALS)[number] {
-  const filtered = INTERVALS.filter((i) => i.semitones <= maxSemitones)
-  return filtered[Math.floor(Math.random() * filtered.length)]
+export function randomInterval(from: readonly (typeof INTERVALS)[number][] = INTERVALS): (typeof INTERVALS)[number] {
+  return from[Math.floor(Math.random() * from.length)]
 }

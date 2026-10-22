@@ -2,17 +2,11 @@
 
 import { useState, useCallback } from 'react'
 import { useAtom } from 'jotai'
-import { difficultyAtom, sessionStatsAtom } from '@/lib/atoms'
+import { difficultyAtom, LEVEL_INTERVALS, sessionStatsAtom } from '@/lib/atoms'
 import { INTERVALS, playInterval, randomNote, randomInterval } from '@/lib/audio'
 import { AppHeader } from '@/components/app-header'
 import { DifficultyTile } from '@/components/difficulty-tile'
 import { Choice, DrillTile, Feedback, ScoreLine, SessionTile, type Phase } from '@/components/drill'
-
-const MAX_SEMITONES: Record<string, number> = {
-  beginner:     7,
-  intermediate: 11,
-  advanced:     12,
-}
 
 export default function IntervalTraining() {
   const [difficulty] = useAtom(difficultyAtom)
@@ -24,19 +18,18 @@ export default function IntervalTraining() {
   const [wrongGuesses, setWrongGuesses] = useState<Set<string>>(new Set())
   const [scoredThisRound, setScoredThisRound] = useState(false)
 
-  const maxSemitones = MAX_SEMITONES[difficulty]
-  const choices = INTERVALS.filter((i) => i.semitones <= maxSemitones)
+  const choices = LEVEL_INTERVALS[difficulty]
 
   const startRound = useCallback(async () => {
     const root = randomNote(4)
-    const interval = randomInterval(maxSemitones)
+    const interval = randomInterval(choices)
     setCurrentRoot(root)
     setCurrentInterval(interval)
     setWrongGuesses(new Set())
     setScoredThisRound(false)
     setPhase('listening')
     await playInterval(root, interval.semitones)
-  }, [maxSemitones])
+  }, [choices])
 
   const replay = useCallback(async () => {
     if (!currentRoot || !currentInterval) return

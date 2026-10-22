@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import { Tile } from "./ui/tile";
 
 const LEVELS: { value: Difficulty; about: string }[] = [
-  { value: "beginner", about: "unison up to the perfect 5th" },
-  { value: "intermediate", about: "up to the major 7th" },
+  { value: "beginner", about: "unison, 3rds, perfect 4th and 5th" },
+  { value: "intermediate", about: "adds the 2nds" },
   { value: "advanced", about: "all 13, through the octave" },
 ];
 
