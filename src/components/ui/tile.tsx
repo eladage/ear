@@ -1,5 +1,7 @@
+"use client";
+
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "../../lib/utils";
+import { cn } from "@/lib/utils";
 
 /**
  * A bento tile drawn like a terminal pane: a lowercase title with a rule running

@@ -1,4 +1,5 @@
 import { atom } from 'jotai'
+import { DEFAULT_VOLUME } from './audio'
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
@@ -12,7 +13,7 @@ export interface SessionStats {
 export const difficultyAtom = atom<Difficulty>('beginner')
 
 // Volume: 0–1 linear scale (1 = full volume)
-export const volumeAtom = atom<number>(0.8)
+export const volumeAtom = atom<number>(DEFAULT_VOLUME)
 
 export const sessionStatsAtom = atom<SessionStats>({
   correct: 0,

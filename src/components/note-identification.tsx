@@ -1,9 +1,11 @@
+"use client";
+
 import { useState, useCallback } from 'react'
 import { useAtom } from 'jotai'
-import { sessionStatsAtom } from '../store/atoms'
-import { NOTES, playNote, randomNote, type NoteName } from '../utils/audio'
-import { AppHeader } from '../components/app-header'
-import { Choice, DrillTile, Feedback, ScoreLine, SessionTile, type Phase } from '../components/drill'
+import { sessionStatsAtom } from '@/lib/atoms'
+import { NOTES, playNote, randomNote, type NoteName } from '@/lib/audio'
+import { AppHeader } from '@/components/app-header'
+import { Choice, DrillTile, Feedback, ScoreLine, SessionTile, type Phase } from '@/components/drill'
 
 export default function NoteIdentification() {
   const [, setStats] = useAtom(sessionStatsAtom)

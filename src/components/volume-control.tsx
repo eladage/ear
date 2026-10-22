@@ -1,7 +1,9 @@
+"use client";
+
 import { useAtom } from "jotai";
 import { useRef } from "react";
-import { volumeAtom } from "../store/atoms";
-import { setVolume } from "../utils/audio";
+import { volumeAtom } from "@/lib/atoms";
+import { setVolume } from "@/lib/audio";
 
 /** `vol` slider with the level beside it; [mute] toggles back to the last level */
 export function VolumeControl() {

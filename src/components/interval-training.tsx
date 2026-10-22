@@ -1,10 +1,12 @@
+"use client";
+
 import { useState, useCallback } from 'react'
 import { useAtom } from 'jotai'
-import { difficultyAtom, sessionStatsAtom } from '../store/atoms'
-import { INTERVALS, playInterval, randomNote, randomInterval } from '../utils/audio'
-import { AppHeader } from '../components/app-header'
-import { DifficultyTile } from '../components/difficulty-tile'
-import { Choice, DrillTile, Feedback, ScoreLine, SessionTile, type Phase } from '../components/drill'
+import { difficultyAtom, sessionStatsAtom } from '@/lib/atoms'
+import { INTERVALS, playInterval, randomNote, randomInterval } from '@/lib/audio'
+import { AppHeader } from '@/components/app-header'
+import { DifficultyTile } from '@/components/difficulty-tile'
+import { Choice, DrillTile, Feedback, ScoreLine, SessionTile, type Phase } from '@/components/drill'
 
 const MAX_SEMITONES: Record<string, number> = {
   beginner:     7,

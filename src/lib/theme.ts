@@ -1,3 +1,5 @@
+"use client";
+
 import { useSyncExternalStore } from "react";
 import { THEME_KEY as KEY, DARK_QUERY as QUERY } from "./theme-script";
 

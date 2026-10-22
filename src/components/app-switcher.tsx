@@ -1,6 +1,8 @@
+"use client";
+
 import { useState } from "react";
 import { Menu } from "@base-ui/react/menu";
-import { cn } from "../lib/utils";
+import { cn } from "@/lib/utils";
 
 type Zone = { name: string; about: string };
 

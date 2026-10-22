@@ -1,7 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { useAtomValue } from "jotai";
-import { sessionStatsAtom } from "../store/atoms";
-import { cn } from "../lib/utils";
+import { sessionStatsAtom } from "@/lib/atoms";
+import { cn } from "@/lib/utils";
 import { Tile } from "./ui/tile";
 
 export type Phase = "idle" | "listening" | "answered";
@@ -112,20 +114,20 @@ export function ScoreLine() {
 export function SessionTile() {
   const stats = useAtomValue(sessionStatsAtom);
   const total = stats.correct + stats.incorrect;
-  const rows: [string, ReactNode][] = [
-    ["right", <span className="text-ok">{stats.correct}</span>],
-    ["missed", <span className="text-bad">{stats.incorrect}</span>],
-    ["accuracy", total ? `${Math.round((stats.correct / total) * 100)}%` : "–"],
-    ["streak", <span className="text-primary">{stats.streak}</span>],
-    ["best streak", stats.bestStreak],
+  const rows: { label: string; value: ReactNode; tone?: string }[] = [
+    { label: "right", value: stats.correct, tone: "text-ok" },
+    { label: "missed", value: stats.incorrect, tone: "text-bad" },
+    { label: "accuracy", value: total ? `${Math.round((stats.correct / total) * 100)}%` : "–" },
+    { label: "streak", value: stats.streak, tone: "text-primary" },
+    { label: "best streak", value: stats.bestStreak },
   ];
   return (
     <Tile title="session" info="This visit's tally. A round counts as right only on the first guess; a miss resets the streak. It starts over when the page reloads.">
       <dl className="grid grid-cols-[1fr_auto] gap-y-1 text-xs">
-        {rows.map(([label, value]) => (
+        {rows.map(({ label, value, tone }) => (
           <div key={label} className="contents">
             <dt className="text-muted-foreground">{label}</dt>
-            <dd className="text-right">{value}</dd>
+            <dd className={cn("text-right", tone)}>{value}</dd>
           </div>
         ))}
       </dl>

@@ -1,4 +1,6 @@
-import { useTheme, type ThemePref } from "../lib/theme";
+"use client";
+
+import { useTheme, type ThemePref } from "@/lib/theme";
 
 const NEXT: Record<ThemePref, ThemePref> = { system: "light", light: "dark", dark: "system" };
 const LABEL: Record<ThemePref, string> = { system: "sys", light: "light", dark: "dark" };

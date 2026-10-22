@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
-import { AppHeader } from "../components/app-header";
-import { DifficultyTile } from "../components/difficulty-tile";
-import { ScoreLine, SessionTile } from "../components/drill";
-import { Tile } from "../components/ui/tile";
+"use client";
+
+import Link from "next/link";
+import { AppHeader } from "@/components/app-header";
+import { DifficultyTile } from "@/components/difficulty-tile";
+import { ScoreLine, SessionTile } from "@/components/drill";
+import { Tile } from "@/components/ui/tile";
 
 const EXERCISES = [
   { to: "/intervals", label: "intervals", about: "two notes, one after the other: name the gap" },
@@ -21,7 +23,7 @@ export default function Home() {
             <ul className="space-y-2">
               {EXERCISES.map(({ to, label, about }) => (
                 <li key={to}>
-                  <Link to={to} className="group flex items-baseline gap-3 rounded-sm px-2 py-2 -mx-2 transition-colors hover:bg-muted">
+                  <Link href={to} className="group flex items-baseline gap-3 rounded-sm px-2 py-2 -mx-2 transition-colors hover:bg-muted">
                     <span className="text-primary">$</span>
                     <span className="w-[10ch] shrink-0 group-hover:text-primary">{label}</span>
                     <span className="text-xs text-muted-foreground">{about}</span>

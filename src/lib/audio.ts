@@ -1,4 +1,19 @@
-import * as Tone from 'tone'
+// Tone needs the browser's AudioContext, so it's loaded on first use rather than imported:
+// that keeps it out of the server render and out of the first page load
+type ToneModule = typeof import('tone')
+let tone: Promise<ToneModule> | null = null
+
+/** Starts audio (it must follow a click) and applies the volume, the first time */
+function loadTone(): Promise<ToneModule> {
+  tone ??= import('tone').then((Tone) => {
+    applyVolume(Tone)
+    return Tone
+  })
+  return tone.then(async (Tone) => {
+    await Tone.start()
+    return Tone
+  })
+}
 
 export const NOTES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const
 export type NoteName = (typeof NOTES)[number]
@@ -21,9 +36,9 @@ export const INTERVALS = [
 
 export type IntervalName = (typeof INTERVALS)[number]['name']
 
-let synth: Tone.Synth | null = null
+let synth: import('tone').Synth | null = null
 
-function getSynth(): Tone.Synth {
+function getSynth(Tone: ToneModule): import('tone').Synth {
   if (!synth) {
     synth = new Tone.Synth({
       oscillator: { type: 'triangle' },
@@ -34,13 +49,13 @@ function getSynth(): Tone.Synth {
 }
 
 export async function playNote(note: string, duration = '2n'): Promise<void> {
-  await Tone.start()
-  getSynth().triggerAttackRelease(note, duration)
+  const Tone = await loadTone()
+  getSynth(Tone).triggerAttackRelease(note, duration)
 }
 
 export async function playInterval(rootNote: string, semitones: number): Promise<void> {
-  await Tone.start()
-  const s = getSynth()
+  const Tone = await loadTone()
+  const s = getSynth(Tone)
   const now = Tone.now()
   s.triggerAttackRelease(rootNote, '2n', now)
   const rootMidi = Tone.Frequency(rootNote).toMidi()
@@ -48,9 +63,20 @@ export async function playInterval(rootNote: string, semitones: number): Promise
   s.triggerAttackRelease(targetFreq, '2n', now + 1)
 }
 
-// linear is 0–1; converts to dB for Tone.Destination.volume
+/** Where the volume slider starts */
+export const DEFAULT_VOLUME = 0.8
+
+let volume = DEFAULT_VOLUME
+
+function applyVolume(Tone: ToneModule) {
+  // linear is 0–1; Tone.Destination.volume is in dB
+  Tone.getDestination().volume.value = volume === 0 ? -Infinity : 20 * Math.log10(volume)
+}
+
+/** linear is 0–1. Before Tone has loaded it's kept, and applied when it does */
 export function setVolume(linear: number): void {
-  Tone.getDestination().volume.value = linear === 0 ? -Infinity : 20 * Math.log10(linear)
+  volume = linear
+  tone?.then(applyVolume)
 }
 
 export function randomNote(octave = 4): string {
